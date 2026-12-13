@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+if [ -z "$1" ]; then
+    echo "There needs to be a bucket name"
+    exit 1
+fi
+
+BUCKET_NAME=$1
+
+#https://stackoverflow.com/questions/73562686/an-error-occurred-illegallocationconstraintexception-when-attempting-to-run-s
+
+aws s3api create-bucket \
+--bucket $BUCKET_NAME \
+--create-bucket-configuration "LocationConstraint=ap-south-1" \
+--query Location \
+--output text
