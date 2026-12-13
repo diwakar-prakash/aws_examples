@@ -1,2 +1,15 @@
 #!/usr/bin/env bash
 
+echo " == delete-bucket == "
+
+if [ -z "$1" ]; then
+    echo "There needs to be a bucket name eg ./bucket my-bucket-name"
+    exit 1
+fi
+
+BUCKET_NAME=$1
+
+#https://stackoverflow.com/questions/73562686/an-error-occurred-illegallocationconstraintexception-when-attempting-to-run-s
+
+aws s3api delete-bucket \
+--bucket $BUCKET_NAME 
