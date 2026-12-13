@@ -10,3 +10,6 @@ cd "$CODESPACE_VSCODE_FOLDER"
 # Auto-load .env in every new terminal session
 LOADER='[ -f "$CODESPACE_VSCODE_FOLDER/.env" ] && set -a && source "$CODESPACE_VSCODE_FOLDER/.env" && set +a'
 grep -qxF -- "$LOADER" ~/.bashrc || echo "$LOADER" >> ~/.bashrc
+
+# random shit
+# echo '[ -f "/workspaces/aws_examples/.env" ] && set -a && source "/workspaces/aws_examples/.env" && set +a' >> ~/.bashrc && source ~/.bashrc
