@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+echo " == sync == "
+
+set -e
+
+# Check for the bucket name 
+if [ -z "$1" ]; then 
+    echo "There needs to be a bucket name"
+    exit 1
+fi 
+
+# Check for the filename prefix
+if [ -z "$2" ]; then
+    echo "There needs to be a file prefix name eg. ./bucket my-bucket-name my-filename-prefix"
+    exit 1
+fi
+
+BUCKET_NAME=$1
+FILENAME_PREFIX=$2
+
+# the place where we are going to store our files locally
+OUTPUT_DIR="/tmp/s3-bash-scripts"
+
+# removes the output_directory if it is present already
+rm -r $OUTPUT_DIR
+
+#creating the directory
+mkdir -p $OUTPUT_DIR
+
+# generate a random number to determine the number of files which we need to create
+NUM_FILES=$((RANDOM % 6 + 5))
+
+for ((i=1; i<=$NUM_FILES; i++)); do
+
+    # generate a random file-name
+    FILENAME="$OUTPUT_DIR/${FILENAME_PREFIX}_$i.txt"
+
+    # generate a ramdom data and put it inside the file
+    dd if=/dev/urandom of="$FILENAME" bs=1024 count=$((RANDOM % 1024 + 1)) 2>/dev/null
+done
+
+tree $OUTPUT_DIR
+
+aws s3 sync $OUTPUT_DIR s3://$BUCKET_NAME/files
