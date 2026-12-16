@@ -23,7 +23,7 @@ FILENAME_PREFIX=$2
 OUTPUT_DIR="/tmp/s3-bash-scripts"
 
 # removes the output_directory if it is present already
-rm -r $OUTPUT_DIR
+rm -rf $OUTPUT_DIR
 
 #creating the directory
 mkdir -p $OUTPUT_DIR
