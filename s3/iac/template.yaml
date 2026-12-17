@@ -1,0 +1,10 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: A simple s3 Bucket
+
+Resources:
+#https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+
+  S3Bucket:
+    Type: 'AWS::S3::Bucket'
+
+#we don't need to supply the bucket name since aws will do that for usXXXXXXXXXX
