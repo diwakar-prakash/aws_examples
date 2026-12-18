@@ -2,6 +2,16 @@
 
 echo " == create-bucket via the CloudFormation== "
 
+# check if the region is provided or not 
+if [ -z $"1" ]; then
+    echo "Please Provide the region where you want your cloudformation s3 to be in"
+    exit 1
+fi
+
+# for the documentation part 
+# https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html#examples
+
+REGION = $1
 
 STACK_NAME='cfn-s3-simple'
 
@@ -9,5 +19,5 @@ aws cloudformation deploy \
 --template-file template.yaml \
 --no-execute-changeset \
 --stack-name $STACK_NAME \
---region ap-south-1
+--region $REGION
 
