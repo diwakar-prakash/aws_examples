@@ -7,4 +7,4 @@ Resources:
   S3Bucket:
     Type: 'AWS::S3::Bucket'
 
-#we don't need to supply the bucket name since aws will do that for usXXXXXXXXXX
+#we don't need to supply the bucket name since aws will do that for us

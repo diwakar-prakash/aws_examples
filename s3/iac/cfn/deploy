@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+echo " == create-bucket via the CloudFormation== "
+
+
+STACK_NAME='cfn-s3-simple'
+
+aws cloudformation deploy \
+--template-file template.yaml \
+--no-execute-changeset \
+--stack-name $STACK_NAME \
+--region ap-south-1
+
