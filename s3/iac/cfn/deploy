@@ -11,7 +11,7 @@ fi
 # for the documentation part 
 # https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html#examples
 
-REGION = $1
+REGION=$1
 
 STACK_NAME='cfn-s3-simple'
 

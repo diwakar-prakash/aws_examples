@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+echo " == Delete STACK == "
+
+# check if region is there or not
+if [ -z $"1" ]; then
+    echo "Provide the region in which you want to delete the CloudFormation"
+    exit 1
+fi
+
+REGION=$1
+
+# Documentation
+# https://docs.aws.amazon.com/cli/latest/reference/cloudformation/delete-stack.html#
+
+MY_STACK='cfn-s3-simple'
+
+aws cloudformation delete-stack \
+--stack-name $MY_STACK \
+--region $1
